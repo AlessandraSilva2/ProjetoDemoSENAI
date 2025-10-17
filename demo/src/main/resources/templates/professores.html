@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Professores</title>
+</head>
+<body>
+    <h1>Lista de Professores</h1>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Disciplina</th>
+                <th>Email</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="professor : ${professores}">
+                <td th:text="${professor.id}"></td>
+                <td th:text="${professor.nome}"></td>
+                <td th:text="${professor.disciplina}"></td>
+                <td th:text="${professor.email}"></td>
+                <td>
+                    <a th:href="@{'/professores/editar/' + ${professor.id}}">Editar</a> |
+                    <a th:href="@{'/professores/excluir/' + ${professor.id}}"
+                       onclick="return confirm('Tem certeza que deseja excluir este professor?');">Excluir</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br/>
+    <a th:href="@{/professores/novo}">Cadastrar novo professor</a>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastrar Cliente</title>
+</head>
+<body>
+    <h1>Cadastrar Cliente</h1>
+
+    <form th:action="@{/clientes}" th:object="${cliente}" method="post">
+        <label>Nome:</label>
+        <input type="text" th:field="*{nome}" required/>
+        <br/>
+        <label>Email:</label>
+        <input type="email" th:field="*{email}" required/>
+        <br/>
+        <button type="submit">Salvar</button>
+    </form>
+
+    <a th:href="@{/clientes}">Voltar para lista</a>
+</body>
+</html>

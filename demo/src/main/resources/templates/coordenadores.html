@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Coordenadores</title>
+</head>
+<body>
+    <h1>Lista de Coordenadores</h1>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Setor</th>
+                <th>Email</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="coordenador : ${coordenadores}">
+                <td th:text="${coordenador.id}"></td>
+                <td th:text="${coordenador.nome}"></td>
+                <td th:text="${coordenador.setor}"></td>
+                <td th:text="${coordenador.email}"></td>
+                <td>
+                    <a th:href="@{'/coordenadores/editar/' + ${coordenador.id}}">Editar</a> |
+                    <a th:href="@{'/coordenadores/excluir/' + ${coordenador.id}}"
+                       onclick="return confirm('Tem certeza que deseja excluir este coordenador?');">Excluir</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br/>
+    <a th:href="@{/coordenadores/novo}">Cadastrar novo coordenador</a>
+</body>
+</html>

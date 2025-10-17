@@ -1,0 +1,18 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Página Central</title>
+</head>
+<body>
+    <h1>Sistema Acadêmico</h1>
+    <p>Escolha uma das opções abaixo:</p>
+
+    <ul>
+        <li><a th:href="@{/clientes}">Gerenciar Clientes</a></li>
+        <li><a th:href="@{/professores}">Gerenciar Professores</a></li>
+        <li><a th:href="@{/coordenadores}">Gerenciar Coordenadores</a></li>
+        <li><a th:href="@{/professores}">Gerenciar Alunos</a></li>
+        <li><a th:href="@{/eventos}">Gerenciar Eventos</a></li>
+    </ul>
+</body>
+</html>
